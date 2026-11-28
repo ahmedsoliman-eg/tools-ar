@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل الصور إلى PDF</title><meta name="description" content="تحويل الصور إلى PDF"><style>*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:#f4f6f8;color:#1b2a33;line-height:1.8}
+header{background:#0b6e8a;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #dde}nav a{color:#0b6e8a;text-decoration:none;padding:4px 10px;border-radius:8px;font-size:.95rem}nav a:hover{background:#eef}
+main{max-width:820px;margin:20px auto;padding:0 16px}h1{margin:.3em 0}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bcc;border-radius:10px;width:100%}textarea{min-height:90px}
+button{background:#0b6e8a;color:#fff;border:0;cursor:pointer;font-weight:700;margin-top:12px}button.sec{background:#fff;color:#0b6e8a;border:1px solid #0b6e8a}
+.res{background:#eef7f0;border-radius:12px;padding:12px;margin-top:12px;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;background:#fff;border-radius:14px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0001}.tile b{color:#0b6e8a;display:block;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #dde;padding:6px 8px;text-align:center}th{background:#eef}
+footer{text-align:center;color:#667;padding:24px 12px;font-size:.9rem}.note{color:#667;font-size:.9rem}.cta{background:#fff8e1;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin:16px 0}
+@media print{header,nav,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<header><a href="index.html">أدوات أونلاين بالعربي</a></header><nav><a href="index.html">الرئيسية</a><a href="zakat.html">حاسبة الزكاة</a><a href="age.html">العمر والتاريخ الهجري</a><a href="images-to-pdf.html">صور إلى PDF</a><a href="compress.html">ضغط الصور</a><a href="prices.html">أسعار الدهب والعملات</a><a href="scores.html">نتائج المباريات</a><a href="cv.html">سيرة ذاتية</a></nav><main><h1>تحويل الصور إلى PDF</h1><div class="card"><label>اختار الصور (ترتيب الاختيار هو ترتيب الصفحات)</label><input id="f" type="file" accept="image/*" multiple>
+<label>مقاس الصفحة</label><select id="sz"><option value="a4">A4</option><option value="fit">نفس مقاس الصورة</option></select>
+<button type="button" onclick="mk()">إنشاء PDF</button><div class="res" id="o">الصور بتتعالج على جهازك ومبتترفعش على أي موقع.</div></div></main>
+<footer><div>الأدوات بتشتغل كلها على جهازك ومفيش بيانات بتتبعت لأي مكان.</div></footer><script>
+const $=i=>document.getElementById(i);
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+async function jpeg(img){const m=2000,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));return {w:c.width,h:c.height,d:new Uint8Array(await b.arrayBuffer())}}
+async function mk(){const files=[...$('f').files];if(!files.length){$('o').textContent='اختار صورة واحدة على الأقل.';return}
+$('o').textContent='جاري التحويل...';const enc=new TextEncoder();const parts=[];let len=0;const offs=[];
+const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+const imgs=[];for(const f of files){try{imgs.push(await jpeg(await loadImg(f)))}catch(e){}}
+if(!imgs.length){$('o').textContent='مفيش صور صالحة.';return}
+const n=imgs.length;push('%PDF-1.4\n');
+const obj=(i,body)=>{offs[i]=len;push(i+' 0 obj\n');if(typeof body==='string')push(body);else{body.forEach(push)}push('\nendobj\n')};
+obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+let kids=[];for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+for(let i=0;i<n;i++){const im=imgs[i];let pw,ph,dw,dh,ox=0,oy=0;
+if($('sz').value==='a4'){pw=595;ph=842;const s=Math.min((pw-40)/im.w,(ph-40)/im.h);dw=im.w*s;dh=im.h*s;ox=(pw-dw)/2;oy=(ph-dh)/2}else{pw=dw=im.w*0.75;ph=dh=im.h*0.75}
+const p=3+i*3,c=p+1,x=p+2;
+obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw.toFixed(2)+' '+ph.toFixed(2)+'] /Resources << /XObject << /Im0 '+x+' 0 R >> >> /Contents '+c+' 0 R >>');
+const cs='q '+dw.toFixed(2)+' 0 0 '+dh.toFixed(2)+' '+ox.toFixed(2)+' '+oy.toFixed(2)+' cm /Im0 Do Q';
+obj(c,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+obj(x,['<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.d.length+' >>\nstream\n',im.d,'\nendstream'])}
+const total=2+n*3,xr=len;push('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
+for(let i=1;i<=total;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+push('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+const blob=new Blob(parts,{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='images.pdf';a.textContent='حمّل الملف';a.style.fontWeight='700';
+$('o').textContent='تم: '+n+' صفحة. ';$('o').appendChild(a);a.click()}
+</script></body></html>
