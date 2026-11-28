@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منشئ السيرة الذاتية بالعربي</title><meta name="description" content="منشئ السيرة الذاتية بالعربي"><style>*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:#f4f6f8;color:#1b2a33;line-height:1.8}
+header{background:#0b6e8a;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #dde}nav a{color:#0b6e8a;text-decoration:none;padding:4px 10px;border-radius:8px;font-size:.95rem}nav a:hover{background:#eef}
+main{max-width:820px;margin:20px auto;padding:0 16px}h1{margin:.3em 0}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bcc;border-radius:10px;width:100%}textarea{min-height:90px}
+button{background:#0b6e8a;color:#fff;border:0;cursor:pointer;font-weight:700;margin-top:12px}button.sec{background:#fff;color:#0b6e8a;border:1px solid #0b6e8a}
+.res{background:#eef7f0;border-radius:12px;padding:12px;margin-top:12px;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;background:#fff;border-radius:14px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0001}.tile b{color:#0b6e8a;display:block;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #dde;padding:6px 8px;text-align:center}th{background:#eef}
+footer{text-align:center;color:#667;padding:24px 12px;font-size:.9rem}.note{color:#667;font-size:.9rem}.cta{background:#fff8e1;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin:16px 0}
+@media print{header,nav,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<header><a href="index.html">أدوات أونلاين بالعربي</a></header><nav><a href="index.html">الرئيسية</a><a href="zakat.html">حاسبة الزكاة</a><a href="age.html">العمر والتاريخ الهجري</a><a href="images-to-pdf.html">صور إلى PDF</a><a href="compress.html">ضغط الصور</a><a href="prices.html">أسعار الدهب والعملات</a><a href="scores.html">نتائج المباريات</a><a href="cv.html">سيرة ذاتية</a></nav><main><h1>منشئ السيرة الذاتية</h1><div class="card noprint"><div class="grid">
+<div><label>الاسم الكامل</label><input id="n"></div><div><label>المسمى الوظيفي</label><input id="jt"></div>
+<div><label>الموبايل</label><input id="ph" inputmode="tel"></div><div><label>الإيميل</label><input id="em" type="email"></div><div><label>المدينة</label><input id="ci"></div></div>
+<label>نبذة عنك</label><textarea id="su"></textarea>
+<label>الخبرات (كل سطر خبرة: الشركة - الوظيفة - المدة)</label><textarea id="ex"></textarea>
+<label>التعليم (كل سطر شهادة)</label><textarea id="ed"></textarea>
+<label>المهارات (افصل بينها بفاصلة)</label><textarea id="sk"></textarea>
+<label>اللغات</label><input id="lg" placeholder="العربية، الإنجليزية">
+<button type="button" onclick="show()">معاينة</button><button class="sec" type="button" onclick="window.print()">حفظ كـ PDF / طباعة</button></div>
+<div class="card" id="pv" style="line-height:1.9"><p class="note">البيانات هتظهر هنا.</p></div>
+<div class="cta noprint">عايز CV أحسن وأكثر احترافية؟ شوف <a href="https://soliman575.gumroad.com/l/freelance-start-ar">دليل ابدأ فريلانس</a> أو <a href="https://soliman575.gumroad.com/l/excel-pack-ar">حزمة إكسل</a> (كود خصم SITE25 على حزمة الإكسل).</div></main>
+<footer><div>الأدوات بتشتغل كلها على جهازك ومفيش بيانات بتتبعت لأي مكان.</div></footer><script>
+const $=i=>document.getElementById(i);const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const li=v=>v.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+e(x)+'</li>').join('');
+function show(){const sec=(t,h)=>h?'<h3 style="border-bottom:2px solid #0b6e8a;color:#0b6e8a">'+t+'</h3>'+h:'';
+$('pv').innerHTML='<h1 style="margin:0">'+e($('n').value)+'</h1><div style="color:#0b6e8a;font-weight:700">'+e($('jt').value)+'</div><div>'+[$('ph').value,$('em').value,$('ci').value].filter(Boolean).map(e).join(' | ')+'</div>'
++sec('نبذة',$('su').value?'<p>'+e($('su').value)+'</p>':'')+sec('الخبرات','<ul>'+li($('ex').value)+'</ul>')+sec('التعليم','<ul>'+li($('ed').value)+'</ul>')
++sec('المهارات',$('sk').value?'<p>'+e($('sk').value)+'</p>':'')+sec('اللغات',$('lg').value?'<p>'+e($('lg').value)+'</p>':'');}
+</script></body></html>
