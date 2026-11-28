@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الزكاة</title><meta name="description" content="حاسبة الزكاة"><style>*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:#f4f6f8;color:#1b2a33;line-height:1.8}
+header{background:#0b6e8a;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #dde}nav a{color:#0b6e8a;text-decoration:none;padding:4px 10px;border-radius:8px;font-size:.95rem}nav a:hover{background:#eef}
+main{max-width:820px;margin:20px auto;padding:0 16px}h1{margin:.3em 0}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bcc;border-radius:10px;width:100%}textarea{min-height:90px}
+button{background:#0b6e8a;color:#fff;border:0;cursor:pointer;font-weight:700;margin-top:12px}button.sec{background:#fff;color:#0b6e8a;border:1px solid #0b6e8a}
+.res{background:#eef7f0;border-radius:12px;padding:12px;margin-top:12px;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;background:#fff;border-radius:14px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0001}.tile b{color:#0b6e8a;display:block;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #dde;padding:6px 8px;text-align:center}th{background:#eef}
+footer{text-align:center;color:#667;padding:24px 12px;font-size:.9rem}.note{color:#667;font-size:.9rem}.cta{background:#fff8e1;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin:16px 0}
+@media print{header,nav,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<header><a href="index.html">أدوات أونلاين بالعربي</a></header><nav><a href="index.html">الرئيسية</a><a href="zakat.html">حاسبة الزكاة</a><a href="age.html">العمر والتاريخ الهجري</a><a href="images-to-pdf.html">صور إلى PDF</a><a href="compress.html">ضغط الصور</a><a href="prices.html">أسعار الدهب والعملات</a><a href="scores.html">نتائج المباريات</a><a href="cv.html">سيرة ذاتية</a></nav><main><h1>حاسبة زكاة المال</h1><div class="card">
+<label>النقدية والمدخرات (جنيه)</label><input id="cash" type="number" min="0" inputmode="decimal" value="0">
+<label>وزن الدهب المدخر (جرام)</label><input id="gold" type="number" min="0" inputmode="decimal" value="0">
+<label>سعر جرام الدهب عيار 24 (جنيه)</label><input id="gp" type="number" min="0" inputmode="decimal" value="0">
+<button class="sec" type="button" onclick="loadGold()">هات السعر الحالي</button>
+<label>عروض تجارة وأرصدة أخرى (جنيه)</label><input id="trade" type="number" min="0" inputmode="decimal" value="0">
+<label>ديون مستحقة عليك (جنيه)</label><input id="debt" type="number" min="0" inputmode="decimal" value="0">
+<button type="button" onclick="calc()">احسب</button><div class="res" id="out">اكتب الأرقام واضغط احسب.</div></div>
+<p class="note">النصاب = قيمة 85 جرام دهب عيار 24. الزكاة 2.5% لو المال بلغ النصاب وحال عليه الحول (سنة هجرية). الأداة للتقدير فقط، ولو عندك حالة خاصة اسأل دار الإفتاء أو شيخ موثوق.</p></main>
+<footer><div>سعر الدهب من <a href='https://getdaleelak.com'>Daleelak</a></div><div>الأدوات بتشتغل كلها على جهازك ومفيش بيانات بتتبعت لأي مكان.</div></footer><script>
+const $=i=>document.getElementById(i);const f=n=>n.toLocaleString('ar-EG',{maximumFractionDigits:2});
+async function loadGold(){try{const r=await fetch('https://getdaleelak.com/api/v1/feed.json?asset=gold-24k');const j=await r.json();const a=j.assets[0];$('gp').value=a.directions.buy.best.value;}catch(e){alert('تعذر تحميل السعر، اكتبه بنفسك');}}
+function calc(){const cash=+$('cash').value,g=+$('gold').value,gp=+$('gp').value,t=+$('trade').value,d=+$('debt').value;
+const total=cash+g*gp+t-d;const nisab=85*gp;
+if(!gp){$('out').textContent='اكتب سعر جرام الدهب عشان نحسب النصاب.';return;}
+if(total<nisab){$('out').innerHTML='صافي مالك: '+f(total)+' جنيه، وأقل من النصاب ('+f(nisab)+' جنيه). مفيش زكاة عليك.';}
+else{$('out').innerHTML='صافي مالك: '+f(total)+' جنيه (النصاب '+f(nisab)+')<br><b>الزكاة الواجبة: '+f(total*0.025)+' جنيه</b>';}}
+</script></body></html>
