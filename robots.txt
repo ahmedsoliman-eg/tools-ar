@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedsoliman-eg.github.io/tools-ar/sitemap.xml
